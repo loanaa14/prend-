@@ -1,0 +1,38 @@
+Quiero que construyas desde cero una DEMO VISUAL COMPLETA de una plataforma SaaS llamada “Prendé”.
+
+IMPORTANTE:
+- No backend
+- No base de datos
+- No autenticación real
+- Todo frontend con datos simulados
+- Debe ser completamente navegable e interactiva
+
+OBJETIVO:
+Crear una app visual realista lista para mostrar a clientes.
+
+ESTILO:
+- cálido
+- claro
+- moderno
+- premium
+- colores: beige, blanco, verde, terracota
+- tipografía moderna
+
+ESTRUCTURA:
+Panel club + Panel socio
+
+FUNCIONES:
+- socios
+- cuotas
+- comunidad (feed tipo Instagram)
+- contenido (recetas, guías)
+- tienda legal
+- planes SaaS
+
+ENTREGA:
+index.html
+styles.css
+app.js
+
+Sin explicaciones largas.
+Solo código funcional.

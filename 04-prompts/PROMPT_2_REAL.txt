@@ -1,0 +1,27 @@
+Convertí la demo en una app real.
+
+NO rediseñar.
+NO cambiar UI.
+
+FASE 1:
+
+- Next.js
+- Supabase
+- autenticación
+- base de datos
+
+FASE 2:
+
+- socios reales
+- pagos reales
+- feed real
+
+FASE FINAL:
+
+- planes SaaS
+- prueba gratis 7 días
+- seguridad
+- deploy
+
+No pseudocódigo.
+Código real completo.
