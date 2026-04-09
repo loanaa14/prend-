@@ -181,34 +181,58 @@ function getViewContent() {
                         <h1 class="page-title">Bienvenido, Club Admin</h1>
                         <p style="color: var(--color-text-light); margin-top: 5px;">Tu resumen de actividad de la semana.</p>
                     </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn secondary" style="width: auto; margin-bottom: 0; padding: 10px 16px;">
+                            <i class="ri-download-line"></i> Reporte
+                        </button>
+                        <button class="btn" style="width: auto; margin-bottom: 0; padding: 10px 16px;">
+                            <i class="ri-add-line"></i> Nuevo Ingreso
+                        </button>
+                    </div>
                 </div>
-                <div class="grid-container" style="margin-bottom: 2rem;">
-                    <div class="card stat-card">
-                        <div class="stat-icon"><i class="ri-group-fill"></i></div>
-                        <div class="stat-info">
-                            <p>Socios Activos</p>
-                            <h3>142</h3>
+
+                <div class="kpi-grid" style="margin-bottom: 2.5rem;">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <p class="kpi-title">Socios Activos</p>
+                            <div class="kpi-icon"><i class="ri-group-line"></i></div>
                         </div>
+                        <h3 class="kpi-value">142</h3>
+                        <p class="kpi-trend positive"><i class="ri-arrow-right-up-line"></i> +5 este mes</p>
                     </div>
-                    <div class="card stat-card">
-                        <div class="stat-icon" style="color: var(--color-terracotta); background: #fbeee6;"><i class="ri-money-dollar-circle-fill"></i></div>
-                        <div class="stat-info">
-                            <p>Ingresos Mes</p>
-                            <h3>$45.200</h3>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <p class="kpi-title">Ingresos Mensuales</p>
+                            <div class="kpi-icon" style="color: var(--color-terracotta); background: #fbeee6;"><i class="ri-money-dollar-circle-line"></i></div>
                         </div>
+                        <h3 class="kpi-value">$45.200</h3>
+                        <p class="kpi-trend positive"><i class="ri-arrow-right-up-line"></i> +12% vs mes anterior</p>
                     </div>
-                    <div class="card stat-card">
-                        <div class="stat-icon" style="color: #4A7A61; background: #e2ede7;"><i class="ri-plant-fill"></i></div>
-                        <div class="stat-info">
-                            <p>Disponibilidad</p>
-                            <h3>12.5 kg</h3>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <p class="kpi-title">Disponibilidad</p>
+                            <div class="kpi-icon" style="color: #4A7A61; background: #e2ede7;"><i class="ri-plant-line"></i></div>
                         </div>
+                        <h3 class="kpi-value">12.5 kg</h3>
+                        <p class="kpi-trend neutral"><i class="ri-subtract-line"></i> Nivel óptimo</p>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <p class="kpi-title">Cuotas Pendientes</p>
+                            <div class="kpi-icon" style="color: #E65100; background: #FFF3E0;"><i class="ri-alarm-warning-line"></i></div>
+                        </div>
+                        <h3 class="kpi-value">18</h3>
+                        <p class="kpi-trend negative"><i class="ri-error-warning-line"></i> Requieren atención</p>
                     </div>
                 </div>
                 
-                <h2 style="font-size: 1.4rem; margin-bottom: 1rem; color: var(--color-text-dark);">Últimos Socios Activos</h2>
-                <div class="table-container">
-                    <table>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 style="font-size: 1.4rem; color: var(--color-text-dark); font-weight: 600;">Últimos Socios Activos</h2>
+                    <a href="#" onclick="navigate('members')" style="color: var(--color-green); font-weight: 500; font-size: 0.95rem; text-decoration: none;">Ver todos</a>
+                </div>
+                
+                <div class="table-card">
+                    <table class="modern-table">
                         <thead>
                             <tr>
                                 <th>Nombre</th>
@@ -220,10 +244,19 @@ function getViewContent() {
                         <tbody>
                             ${mockData.members.slice(0,3).map(m => `
                                 <tr>
-                                    <td style="font-weight:600; color: var(--color-text-dark);">${m.name}</td>
-                                    <td>${m.plan}</td>
-                                    <td>${m.joinDate}</td>
-                                    <td><span class="status-badge ${m.status === 'Activo' ? 'status-active' : 'status-pending'}">${m.status}</span></td>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div class="avatar-sm">${m.name.charAt(0)}</div>
+                                            <span style="font-weight:600; color: var(--color-text-dark);">${m.name}</span>
+                                        </div>
+                                    </td>
+                                    <td><span style="color: var(--color-text-light); font-weight: 500;">${m.plan}</span></td>
+                                    <td><span style="color: var(--color-text-light);">${m.joinDate}</span></td>
+                                    <td><span class="status-badge ${m.status === 'Activo' ? 'status-active' : 'status-pending'}">
+                                        <i class="ri-checkbox-circle-fill" style="display: ${m.status==='Activo'?'inline-block':'none'}; margin-right: 2px;"></i>
+                                        <i class="ri-time-fill" style="display: ${m.status==='Pendiente'?'inline-block':'none'}; margin-right: 2px;"></i>
+                                        ${m.status}
+                                    </span></td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -239,31 +272,58 @@ function getViewContent() {
                         <h1 class="page-title">Directorio de Socios</h1>
                         <p style="color: var(--color-text-light); margin-top: 5px;">Gestioná la información de tus miembros de forma segura.</p>
                     </div>
-                    <button class="btn" style="width: auto; margin-bottom: 0;">
-                        <i class="ri-add-line"></i> Nuevo Socio
-                    </button>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn secondary" style="width: auto; margin-bottom: 0; padding: 10px 16px;">
+                            <i class="ri-filter-3-line"></i> Filtrar
+                        </button>
+                        <button class="btn" style="width: auto; margin-bottom: 0; padding: 10px 16px;">
+                            <i class="ri-user-add-line"></i> Nuevo Socio
+                        </button>
+                    </div>
                 </div>
-                <div class="table-container">
-                    <table>
+                
+                <div class="table-card">
+                    <div style="padding: 1.5rem; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+                        <div class="search-bar">
+                            <i class="ri-search-line"></i>
+                            <input type="text" placeholder="Buscar socio por nombre..." style="border: none; outline: none; background: transparent; width: 250px;">
+                        </div>
+                    </div>
+                    <table class="modern-table">
                         <thead>
                             <tr>
-                                <th>Nombre</th>
+                                <th>Socio</th>
                                 <th>Membresía</th>
                                 <th>Ingreso</th>
                                 <th>Estado</th>
-                                <th>Acciones</th>
+                                <th style="text-align: right;">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${mockData.members.map(m => `
                                 <tr>
-                                    <td style="font-weight:600; color: var(--color-text-dark);">${m.name}</td>
-                                    <td>${m.plan}</td>
-                                    <td>${m.joinDate}</td>
-                                    <td><span class="status-badge ${m.status === 'Activo' ? 'status-active' : 'status-pending'}">${m.status}</span></td>
-                                    <td style="font-size: 1.2rem; color: var(--color-text-light);">
-                                        <i class="ri-eye-line" style="cursor:pointer; margin-right: 10px;"></i>
-                                        <i class="ri-edit-line" style="cursor:pointer;"></i>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div class="avatar-sm">${m.name.charAt(0)}</div>
+                                            <div>
+                                                <div style="font-weight:600; color: var(--color-text-dark);">${m.name}</div>
+                                                <div style="font-size: 0.8rem; color: var(--color-text-light);">ID: #${String(m.id).padStart(4, '0')}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span style="font-weight: 500; color: var(--color-text-dark);">${m.plan}</span></td>
+                                    <td><span style="color: var(--color-text-light);">${m.joinDate}</span></td>
+                                    <td><span class="status-badge ${m.status === 'Activo' ? 'status-active' : 'status-pending'}">
+                                        <i class="ri-checkbox-circle-fill" style="display: ${m.status==='Activo'?'inline-block':'none'}; margin-right: 2px;"></i>
+                                        <i class="ri-time-fill" style="display: ${m.status==='Pendiente'?'inline-block':'none'}; margin-right: 2px;"></i>
+                                        ${m.status}
+                                    </span></td>
+                                    <td style="text-align: right;">
+                                        <div class="action-menu">
+                                            <button class="icon-btn"><i class="ri-eye-line"></i></button>
+                                            <button class="icon-btn"><i class="ri-file-edit-line"></i></button>
+                                            <button class="icon-btn"><i class="ri-more-2-fill"></i></button>
+                                        </div>
                                     </td>
                                 </tr>
                             `).join('')}
