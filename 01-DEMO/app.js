@@ -50,19 +50,47 @@ function render() {
 // Authentication View
 function renderLogin() {
     appContainer.innerHTML = `
-        <div class="auth-container">
-            <div class="auth-card">
+        <div class="landing-container">
+            <nav class="landing-nav">
                 <div class="auth-logo">
                     <i class="ri-leaf-fill"></i> Prendé
                 </div>
-                <h2 style="margin-bottom: 2rem; color: var(--color-text-light); font-weight: 400; font-size: 1.1rem;">Selecciona un perfil para iniciar la demo</h2>
-                <button class="btn" onclick="login('admin')">
-                    <i class="ri-admin-line"></i> Ingresar como Club (Admin)
-                </button>
-                <button class="btn secondary" onclick="login('member')" style="width: 100%;">
-                    <i class="ri-user-smile-line"></i> Ingresar como Socio
-                </button>
-            </div>
+                <div class="nav-buttons">
+                    <button class="btn secondary btn-sm" onclick="login('member')">Soy Socio</button>
+                    <button class="btn btn-sm" onclick="login('admin')">Acceso Club</button>
+                </div>
+            </nav>
+            
+            <main class="landing-hero">
+                <div class="hero-content">
+                    <span class="badge">Gestión y Comunidad en un solo lugar</span>
+                    <h1 class="hero-title">El software de gestión<br>que tu club merece.</h1>
+                    <p class="hero-subtitle">Simplificá la cuota social, fidelizá a tus miembros y cumplí con la normativa. Una plataforma premium, segura y pensada para crecer.</p>
+                    
+                    <div class="hero-cta">
+                        <button class="btn btn-large" onclick="login('admin')"><i class="ri-rocket-line"></i> Probar Demo Club</button>
+                        <button class="btn secondary btn-large" onclick="login('member')"><i class="ri-smartphone-line"></i> Ver Vista Socio</button>
+                    </div>
+                </div>
+                
+                <div class="hero-features">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="ri-group-line"></i></div>
+                        <h3>Gestión Inteligente</h3>
+                        <p>Control de cuotas, stock y miembros de forma automatizada y sin complicaciones.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="ri-layout-masonry-line"></i></div>
+                        <h3>Comunidad Privada</h3>
+                        <p>Feed exclusivo para interactuar con tus socios al estilo de tu red social favorita.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="ri-shopping-bag-line"></i></div>
+                        <h3>Tienda Integrada</h3>
+                        <p>Ofrecé accesorios y merchandising oficial 100% legal desde la misma app.</p>
+                    </div>
+                </div>
+            </main>
         </div>
     `;
 }
@@ -254,21 +282,65 @@ function getViewContent() {
                     ${mockData.feed.map(post => `
                         <div class="post-card">
                             <div class="post-header">
-                                <div class="avatar" style="width: 40px; height: 40px; font-size: 1rem;">${post.avatar}</div>
-                                <div>
-                                    <div style="font-weight: 600;">${post.user}</div>
-                                    <div style="font-size: 0.8rem; color: var(--color-text-light);">Hace 2 horas</div>
+                                <div class="post-user-info">
+                                    <div class="post-avatar">${post.avatar}</div>
+                                    <div>
+                                        <div class="post-user-name">${post.user}</div>
+                                        <div class="post-time">Hace 2 horas</div>
+                                    </div>
+                                </div>
+                                <div class="post-options">
+                                    <i class="ri-more-fill"></i>
                                 </div>
                             </div>
-                            <img src="${post.image}" class="post-image" alt="Post">
-                            <div class="post-actions">
-                                <i class="ri-heart-3-${post.id === 1 ? 'fill' : 'line'}" style="color: ${post.id === 1 ? 'var(--color-terracotta)' : 'inherit'}"></i>
-                                <i class="ri-chat-3-line"></i>
-                                <i class="ri-share-forward-line"></i>
+                            
+                            <div class="post-image-wrapper">
+                                <img src="${post.image}" class="post-image" alt="Post">
                             </div>
-                            <div class="post-content">
-                                <p style="margin-bottom: 6px;"><span>${post.likes} me gusta</span></p>
-                                <p><span>${post.user}</span>${post.text}</p>
+                            
+                            <div class="post-actions-bar">
+                                <div class="post-actions-left">
+                                    <button class="action-btn action-like ${post.id === 1 ? 'liked' : ''}">
+                                        <i class="ri-heart-3-${post.id === 1 ? 'fill' : 'line'}"></i>
+                                        <span>${post.likes}</span>
+                                    </button>
+                                    <button class="action-btn action-comment">
+                                        <i class="ri-chat-3-line"></i>
+                                        <span>${post.id === 1 ? '5' : '2'}</span>
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="ri-send-plane-line"></i>
+                                    </button>
+                                </div>
+                                <div class="post-actions-right">
+                                    <button class="action-btn">
+                                        <i class="ri-bookmark-line"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="post-text-content">
+                                <span class="author">${post.user}</span>${post.text}
+                            </div>
+                            
+                            <div class="post-comments-section">
+                                <span class="view-all-comments">Ver los ${post.id === 1 ? '5' : '2'} comentarios</span>
+                                <div class="comment">
+                                    <span class="comment-author">Socio VIP</span>
+                                    <span class="comment-text">¡Ahí nos vemos! Llevo bizcochos 🥐</span>
+                                </div>
+                                ${post.id === 1 ? `
+                                <div class="comment">
+                                    <span class="comment-author">Ana Gómez</span>
+                                    <span class="comment-text">Qué buena info, me sumo.</span>
+                                </div>
+                                ` : ''}
+                            </div>
+                            
+                            <div class="add-comment-wrapper">
+                                <i class="ri-emotion-line" style="font-size: 1.4rem; color: var(--color-text-light); cursor: pointer;"></i>
+                                <input type="text" class="add-comment-input" placeholder="Agrega un comentario...">
+                                <button class="add-comment-btn">Publicar</button>
                             </div>
                         </div>
                     `).join('')}
